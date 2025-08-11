@@ -1,0 +1,550 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="content-type" content="text/html;charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="icon" type="image/png" href="./img/favicon-32x32-1.png" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/vendor/all.min.css" />
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./css/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/vendor/animate.min.css" />
+    <link rel="stylesheet" href="./css/style.css?t=20241201" />
+
+    <script src="./js/vendor/jquery.min.js"></script>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:400,900,900i" rel="stylesheet">
+    <link rel="stylesheet" href="css/vendor/owl.carousel.min.css" />
+
+    <script type='text/javascript' src='https://www.bing.com/api/maps/mapcontrol?callback=GetMap&key=AlYGPVaJ04XlY3E1WaNRzWj-P1FCGMPPXPXhGB68Iso45Jbzak9C21NXJkCe2v71' async defer></script>
+    <style type="text/css">
+      /* Always set the map height explicitly to define the size of the div
+       * element that contains the map. */
+    #myMap {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+    }
+    </style>
+    <script type='text/javascript'>
+        var map, infobox
+        function GetMap() {
+            map = new Microsoft.Maps.Map('#myMap', {})
+            pinLayer = new Microsoft.Maps.Layer()
+
+            //Create an infobox at the center of the map but don't show it.
+            infobox = new Microsoft.Maps.Infobox(map.getCenter(), {
+                visible: true, 
+                showPointer: false
+            });
+
+            //Assign the infobox to a map instance.
+            infobox.setMap(map);
+
+            map.setOptions({
+                maxZoom: 19,
+                minZoom: 5, 
+                disableScrollWheelZoom: true
+            })
+            map.setView({
+                //mapTypeId: Microsoft.Maps.MapTypeId.aerial,
+                center: new Microsoft.Maps.Location(14.588507, -90.512240),
+                zoom: 16
+            })
+
+            var position = new Microsoft.Maps.Location(14.588590, -90.512254)
+            // Creates a Pushpin
+            var pin = new Microsoft.Maps.Pushpin(position, { icon: 'img/marker.png' })
+            //Store some metadata with the pushpin.
+            pin.metadata = {
+                title: 'DNA',
+                description: 'Oficinas DNA'
+            }
+
+            //Add pushpin to the map.
+            pinLayer.add(pin)            
+            map.layers.insert(pinLayer)
+
+            //Add pushpin to the map.
+            map.entities.push(pin)
+
+            //Add a click event handler to the pushpin.
+            Microsoft.Maps.Events.addHandler(pin, 'click', pushpinClicked);
+        }
+
+        function pushpinClicked(e) {
+            //Make sure the infobox has metadata to display.
+            if (e.target.metadata) {
+                //Set the infobox options with the metadata of the pushpin.
+                infobox.setOptions({
+                    location: e.target.getLocation(),
+                    title: e.target.metadata.title,
+                    description: e.target.metadata.description,
+                    visible: true
+                });
+            }
+        }
+    </script>
+
+    <title>Leterago | Distribución Farmacéutica</title>
+</head>
+
+<body>
+    <div class="dna-page-loader"></div>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-dna fixed-top">
+        <a class="navbar-brand" href="/">
+            <img src="./img/logo-leterago.png" alt="LET" loading="lazy" style="height: 40px;">
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarDna" aria-controls="navbarDna" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarDna">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="/">Inicio <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="nosotros.html">Nosotros</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true"> <span class="nav-label">Productos</span><span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="productos.html">Gama de productos</a></li>
+                        <li><a href="producto/pre-mezclas.html">Premezclas y Núcleos</a></li>
+                        <li><a href="producto/sales-minerales.html">Sales Minerales</a></li>
+                        <li><a href="producto/ingredientes.html">Ingredientes Activos</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true"> <span class="nav-label">Servicios</span><span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="servicios.html#nutricion">Nutrición</a></li>
+                        <li><a href="servicios.html#servicio-tecnico">Servicio Técnico</a></li>
+                        <li><a href="servicios.html#laboratorio">Laboratorio</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contacto.html">Contacto</a>
+                </li>
+            </ul>
+
+            <div class="navbar-text dna-extra-info">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar -->
+
+    <!-- DNA Extra Info Panel -->
+    <div class="dna-extra-info-block">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-3 dna-extra-info-left">
+                    <div class="dna-extra-info-image">
+                        <img src="./img/logo-leterago.png" alt="LET" style="height: 50px;">
+                    </div>
+                    <div class="dna-extra-info-main">
+                        Iniciamos operaciones en el año 2004, y a la fecha tenemos presencia en los seis países de Centroamérica. Nos especializamos en la comercialización y distribución de productos farmacéuticos, cosméticos y afines en Guatemala.
+                    </div>
+                    <hr class="dna-extra-info-separator" />
+                    <div class="dna-extra-info-contact">
+                        <div class="dna-extra-info-title">
+                            Contactanos
+                        </div>
+                        <ul class="">
+                            <li class="">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Ciudad de Guatemala, Guatemala
+                            </li>
+                            <li class="">
+                                <i class="fa fa-phone"></i>
+                                (+502) 2429-5700
+                            </li>
+                            <li class="">
+                                <i class="fa fa-envelope"></i>
+                                informacion@leterago.com.gt
+                            </li>
+                            <li class="">
+                                <i class="far fa-clock"></i>
+                                Lunes a Viernes: 07:00 a 17:00
+                                <br>Sábados: 08:00 a 12:00 
+                                <br>Domingos: Closed
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="dna-extra-info-copy-text">
+                        <a href="https://leterago.com.gt/">LETERAGO</a> <i class="far fa-copyright"></i>
+                        2024 Todos los derechos reservados
+                    </div>
+                </div>
+                <div class="dna-extra-info-close text-center">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="col-sm-9 dna-extra-info-right">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slider -->
+    <header>
+        <div class="video-container">
+            <div class="video-container-bg"></div>
+            <video autoplay loop muted id="video-bg">
+                <source src="./img/carousel/home_landing_2.mp4" type="video/mp4" />
+            </video>
+        </div>
+    </header>
+    <!-- Slider -->
+
+    <!-- Main Section -->
+
+    <div class="container-fluid page-general-margin home-our-products">
+        <div class="block-space"></div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="big-title-section">
+                    <h2 class="animate__animated animate__fadeInTopLeft animate__slow">
+                        <span class="dna-white-color">Nuestros</span> <span class="dna-orange-color">servicios</span>
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-4 text-center dna-producs-gallery border-right">
+                    <a href="./producto/pre-mezclas.html" class="">
+                        <div class="gallery-color-1">
+                            <img alt="" src="./img/productos/icon-1-01.png">
+                            <h4 class="dna-product-gallery-title">
+                                Distribución <br />
+                                Farmacéutica
+                            </h4>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-4 text-center gallery-color-2 dna-producs-gallery border-right">
+                    <a href="./producto/sales-minerales.html" class="">
+                        <div class="gallery-color-1">
+                            <img alt="" src="./img/productos/icon-4-01.png">
+                            <h4 class="dna-product-gallery-title">Productos Cosméticos</h4>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-4 text-center gallery-color-5 dna-producs-gallery">
+                    <a href="./producto/ingredientes.html" class="">
+                        <div class="gallery-color-1">
+                            <img alt="" src="./img/productos/icon-3-01.png">
+                            <h4 class="dna-product-gallery-title">
+                                Suplementos <br />
+                                Nutricionales
+                            </h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="block-space"></div>
+    </div>
+
+    <div class="container-fluid home-product">
+        <div class="half-block-space"></div>
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-6 home-product-text-container big-title-section">
+                <div class="row justify-content-md-center">
+                    <div class="col-md-12 col-lg-8">
+                        <h2 class="animate__animated animate__fadeInTopRight animate__slow animate__delay-2s"><span class="dna-orange-color">Garantizamos la distribución de</span> <span class="dna-white-color">medicamentos de alta calidad</span></h2>
+                        <p class="home-product-description">
+                            Iniciamos operaciones en el año 2004, y tenemos presencia en los seis países de Centroamérica. Nos especializamos en la comercialización y distribución de productos farmacéuticos, cosméticos y afines, comprometidos con la prontitud en el despacho y la satisfacción de nuestros clientes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 home-product-container text-center">
+                <div class="owl-carousel">
+                    <div class="item">
+                        <a href="producto/sales-minerales.html">
+                            <img class="home-product-item" src="./img/productos/sal-engorde-balanz.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="producto/pre-mezcla-bovinos.html">
+                            <img class="home-product-item" src="./img/productos/premium-mix/Bovino_PremiumMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="producto/pre-mezcla-aves.html">
+                            <img class="home-product-item" src="./img/productos/premium-mix/Pollo_PremiumMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="producto/pre-mezcla-cerdos.html">
+                            <img class="home-product-item" src="./img/productos/premium-mix/Cerdo_PremiumMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="producto/pre-mezcla-acua.html">
+                            <img class="home-product-item" src="./img/productos/premium-mix/Acuicultura_PremiumMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="producto/pre-mezcla-otras-especies.html">
+                            <img class="home-product-item" src="./img/productos/premium-mix/Multiespecie_PremiumMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="#">
+                            <img class="home-product-item" src="./img/productos/dna-premix/Pollo_PreMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="#">
+                            <img class="home-product-item" src="./img/productos/dna-premix/Gallina_PreMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="#">
+                            <img class="home-product-item" src="./img/productos/dna-premix/Acuicultura_PreMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="#">
+                            <img class="home-product-item" src="./img/productos/dna-premix/Bovino_PremMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                    <div class="item">
+                        <a href="#">
+                            <img class="home-product-item" src="./img/productos/dna-premix/Cerdo_PreMIX.png" alt="DNA Producto" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid home-client">
+        <div class="block-space"></div>
+        <div class="big-title-section page-general-title-margin">
+            <h2 class="animate__animated animate__fadeInTopRight animate__slow animate__delay-2s">
+            <span class="dna-orange-color">Descubre cómo tener</span><span class="dna-white-color"> producciones más eficientes</span>
+            </h2>
+            <p class="home-client-description">
+                Nuestros clientes mejoran la digestión de los rumiantes, proveyendo una dieta con Balanz que contiene fuentes orgánicas y minerales que dan una mejor absorción de los nutrientes.
+            </p>
+        </div>
+        <div class="row home-client-content">
+            <div class="col-sm-12 col-md-6 home-client-container text-center">
+                <iframe src="https://www.youtube.com/embed/jealIRlMDvI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="col-sm-12 col-md-6 home-client-container text-center">
+                <iframe src="https://www.youtube.com/embed/k5iPB2XLTQE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid big-title-section page-general-title-margin animal-species-section">
+        <h2 class="animate__animated animate__headShake animate__slow">
+        <span class="dna-orange-color">Especies</span><span class="dna-black-color"> de animales</span>
+        </h2>
+    </div>
+    <div class="block-space"></div>
+
+    <div class="container-fluid">
+        <div class="row row-eq-height">
+            <div class="col-md-6 col-sm-12">
+                <a href="producto/pre-mezcla-aves.html">
+                    <div class="brand-main-container-home">
+                        <div class="brand-container-home brand-container-home-aves">
+                            <div class="overlay">
+                                <h3 class="text">Aves</h3>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <a href="producto/pre-mezcla-cerdos.html">
+                    <div class="brand-main-container-home">
+                        <div class="brand-container-home brand-container-home-porcino">
+                            <div class="overlay">
+                                <h3 class="text">Porcino</h3>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <a href="producto/pre-mezcla-bovinos.html">
+                    <div class="brand-main-container-home">
+                        <div class="brand-container-home brand-container-home-bovino">
+                            <div class="overlay">
+                                <h3 class="text">Bovino</h3>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <a href="producto/pre-mezcla-acua.html">
+                    <div class="brand-main-container-home">
+                        <div class="brand-container-home brand-container-home-peces">
+                            <div class="overlay">
+                                <h3 class="text">Aqua</h3>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid page-general-title-margin">
+        <div id="myMap"></div>
+    </div>
+
+    <!-- Main Section -->
+
+    <!-- Footer -->
+    <!-- Back to top button -->
+    <a id="scrollToTop"></a>
+    <footer>
+        <div class="container">
+            <div class="row footer-big-subtitle">
+                <div class="col-md-12">
+                    <h3 class="footer-big-subtitle-text">
+                        Distribución Farmacéutica en Centroamérica
+                    </h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-12">
+                    <h4 class="footer-title"><span>Servicios</span></h4>
+                    <ul class="menu">
+                        <li class="menu-item menu-item-type-custom menu-item-object-custom"><a title="Distribución Farmacéutica" href="productos.html">Distribución</a></li>
+                        <li class="menu-item menu-item-type-custom menu-item-object-custom"><a title="Productos Farmacéuticos" href="producto/pre-mezclas.html">Medicamentos</a></li>
+                        <li class="menu-item menu-item-type-custom menu-item-object-custom"><a title="Productos Cosméticos" href="producto/sales-minerales.html">Cosméticos</a></li>
+                        <li class="menu-item menu-item-type-custom menu-item-object-custom"><a title="Suplementos" href="producto/ingredientes.html">Suplementos</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <h4 class="footer-title"><span>Nuestros Servicios</span></h4>
+                    <ul class="menu">
+                        <li class="menu-item menu-item-type-custom menu-item-object-custom"><a title="Nutrición" href="servicios.html#nutricion">Nutrición</a></li>
+                        <li class="menu-item menu-item-type-custom menu-item-object-custom"><a title="Servicio Técnico" href="servicios.html#servicio-tecnico">Servicio Técnico</a></li>
+                        <li class="menu-item menu-item-type-custom menu-item-object-custom"><a title="Laboratorio" href="servicios.html#laboratorio">Laboratorio</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <h4 class="footer-title"><span>Suscríbete y recibe contenido</span></h4>
+                    <form id="subscribeForm" method="post" action="#" data-action="subscribe">
+                        <div class="form-group">
+                            <input id="subscribeEmail" name="subscribeemail" placeholder="Correo Electrónico" class="form-control" type="email" maxlength="50" />
+                        </div>
+                        <button type="button" class="btn btn btn-outline-light btn-lg float-right user-subscribe">Suscribir</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row footer-copy">
+                <div class="col-12 col-md-2 logo-grupo-ca">
+                    <a href="https://centralagricola.com/" target="_blank">
+                        <img src="./img/logo_GRUPO_CA-1-1.png" alt="Grupo Central Agrícola">
+                    </a>
+                </div>
+                <div class="col-12 col-md-10 text-center">
+                    <!-- ©<a href="https://khrizenriquez.com">khrizenriquez.com</a>.  -->All rights reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function validateEmail (email) {
+            var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+            return re.test(String(email).toLowerCase())
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelector('.user-subscribe').addEventListener('click', function () {
+                console.log(validateEmail(document.querySelector('#subscribeEmail').value))
+                if (validateEmail(document.querySelector('#subscribeEmail').value)) {
+                    // For static version, we'll just show an alert
+                    alert('Funcionalidad de suscripción será implementada pronto. Email: ' + document.querySelector('#subscribeEmail').value);
+                    // document.querySelector('#subscribeForm').submit()
+                }
+            })
+        })
+    </script>
+
+    <!-- Load Facebook SDK for JavaScript -->
+    <div id="fb-root"></div>
+    <script>
+        window.fbAsyncInit = function() {
+            FB.init({
+                xfbml            : true,
+                version          : 'v10.0'
+            });
+        };
+
+        (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = 'https://connect.facebook.net/es_LA/sdk/xfbml.customerchat.js';
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+    </script>
+
+    <!-- Your Chat Plugin code -->
+    <div class="fb-customerchat"
+         attribution="setup_tool"
+         page_id="164478787430790"
+         theme_color="#d35400"
+         logged_in_greeting="¡Hola!, ¿Cómo podemos ayudarte?"
+         logged_out_greeting="¡Hola!, ¿Cómo podemos ayudarte?">
+    </div>
+    <!-- Footer -->
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="js/vendor/popper.min.js"></script>
+    <script src="js/vendor/bootstrap.min.js"></script>
+    <script src="js/vendor/owl.carousel.min.js"></script>
+    <script src="js/home.js?t=20241201"></script>
+    <script src="js/app.js?t=20241201"></script>
+
+    <script>
+        var owl = $('.owl-carousel')
+        owl.owlCarousel({
+            center: true,
+            items:2,
+            loop:true,
+            margin:0,
+            autoplay:true,
+            autoplayTimeout:5000,
+            autoplayHoverPause:false,
+            responsive:{
+                600:{
+                    items: 3
+                }
+            }
+        })
+    </script>
+</body>
+</html>
